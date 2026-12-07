@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Smart Helpdesk - Keycloak login theme
+   Loaded after keycloak.v2's css/login.css: overrides only, no re-layout.
+   Palette and type follow the Smart Helpdesk brand guide (60/30/10, Montserrat).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap");
+
+:root {
+  /* Brand */
+  --helpdesk-primary-blue: #0876bf;
+  --helpdesk-dark-blue: #065a94;
+  --helpdesk-bright-blue: #149bef;
+  --helpdesk-accent-orange: #f6951b;
+  --helpdesk-sky-blue: #a9d3f1;
+  --helpdesk-soft-background: #f4f8fc;
+
+  --helpdesk-blue-gradient: linear-gradient(135deg, #065a94 0%, #0876bf 55%, #149bef 100%);
+  --helpdesk-orange-gradient: linear-gradient(90deg, #f6951b, #ffb21a);
+
+  /* Type */
+  --helpdesk-font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  /* UI */
+  --helpdesk-radius: 16px;
+  --helpdesk-radius-sm: 10px;
+  --helpdesk-shadow: 0 24px 60px -20px rgba(6, 90, 148, 0.35);
+  --helpdesk-border: #dce8f4;
+
+  /* Map PatternFly's primary onto the brand so untouched components follow */
+  --pf-v5-global--primary-color--100: #0876bf;
+  --pf-v5-global--primary-color--200: #065a94;
+  --pf-v5-global--link--Color: #0876bf;
+  --pf-v5-global--link--Color--hover: #065a94;
+  --pf-v5-global--FontFamily--sans-serif: var(--helpdesk-font);
+  --pf-v5-global--BorderRadius--sm: var(--helpdesk-radius-sm);
+}
+
+/* --------------------------------------------------------------- page ---- */
+
+html,
+body,
+.login-pf,
+.login-pf body {
+  font-family: var(--helpdesk-font);
+  font-weight: 400;
+  color: var(--helpdesk-dark-blue);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keycloak paints the background on <body class="login-pf"> (and on html in
+   some versions), so both are reset here. */
+html.login-pf,
+.login-pf body,
+body.login-pf-page {
+  background: var(--helpdesk-soft-background);
+  background-image:
+    radial-gradient(60rem 60rem at 110% -10%, rgba(20, 155, 239, 0.16), transparent 60%),
+    radial-gradient(45rem 45rem at -10% 110%, rgba(246, 149, 27, 0.12), transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* A narrow brand gradient rail along the top edge of the viewport. */
+.login-pf body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--helpdesk-blue-gradient);
+  z-index: 10;
+}
+
+/* ------------------------------------------------------------- header ---- */
+
+#kc-header,
+.pf-v5-c-login__header {
+  padding-bottom: 0;
+}
+
+#kc-header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem 1.5rem;
+  font-family: var(--helpdesk-font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--helpdesk-primary-blue);
+  white-space: normal;
+}
+
+/* The logo. Square lockup (1024x1024 source) — keep the slot square. */
+#kc-header-wrapper::before {
+  content: "";
+  display: block;
+  width: 104px;
+  height: 104px;
+  background: url("../img/helpdesk.png") center / contain no-repeat;
+}
+
+/* --------------------------------------------------------------- card ---- */
+
+.pf-v5-c-login__main,
+.login-pf-page .card-pf {
+  border: 1px solid var(--helpdesk-border);
+  border-radius: var(--helpdesk-radius);
+  background: #ffffff;
+  box-shadow: var(--helpdesk-shadow);
+  overflow: hidden;
+  padding: 0;
+}
+
+/* 10% orange accent - the only orange on the page. */
+.pf-v5-c-login__main::before,
+.login-pf-page .card-pf::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--helpdesk-orange-gradient);
+}
+
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-body,
+.pf-v5-c-login__main-footer {
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.pf-v5-c-login__main-header {
+  padding-top: 2rem;
+}
+
+.pf-v5-c-login__main-body {
+  padding-block: 1.5rem;
+}
+
+#kc-page-title,
+.pf-v5-c-login__main-header-desc,
+.login-pf-page-header h1 {
+  font-family: var(--helpdesk-font);
+  margin: 0;
+}
+
+#kc-page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--helpdesk-dark-blue);
+}
+
+/* -------------------------------------------------------------- forms ---- */
+
+.pf-v5-c-form__group:not(:last-child) {
+  margin-bottom: 1.125rem;
+}
+
+.pf-v5-c-form__label-text,
+label.pf-v5-c-form__label,
+#kc-form-login label {
+  font-family: var(--helpdesk-font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--helpdesk-dark-blue);
+}
+
+/* Target the elements directly - most robust across PatternFly class renames. */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+select,
+.pf-v5-c-form-control {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.875rem;
+  font-family: var(--helpdesk-font);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--helpdesk-dark-blue);
+  background: #ffffff;
+  border: 1px solid var(--helpdesk-border);
+  border-radius: var(--helpdesk-radius-sm);
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover {
+  border-color: var(--helpdesk-sky-blue);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus,
+.pf-v5-c-form-control:focus {
+  outline: none;
+  border-color: var(--helpdesk-primary-blue);
+  box-shadow: 0 0 0 3px rgba(8, 118, 191, 0.18);
+}
+
+input::placeholder {
+  color: #7c99b6;
+}
+
+/* Visible focus ring for keyboard users on every interactive element. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--helpdesk-primary-blue);
+  outline-offset: 2px;
+}
+
+/* Password reveal button injected by auth.js. */
+.bc-password-wrapper {
+  position: relative;
+  display: block;
+}
+
+.bc-password-wrapper input[type="text"],
+.bc-password-wrapper input[type="password"] {
+  padding-right: 4.25rem;
+}
+
+.bc-reveal {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.55rem;
+  font-family: var(--helpdesk-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--helpdesk-primary-blue);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bc-reveal:hover {
+  background: var(--helpdesk-soft-background);
+  color: var(--helpdesk-dark-blue);
+}
+
+/* ------------------------------------------------------------ buttons ---- */
+
+input[type="submit"],
+button[type="submit"],
+.pf-v5-c-button.pf-m-primary,
+#kc-login {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--helpdesk-font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+  background: var(--helpdesk-primary-blue);
+  border: 1px solid transparent;
+  border-radius: var(--helpdesk-radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.pf-v5-c-button.pf-m-primary:hover,
+#kc-login:hover {
+  background: var(--helpdesk-dark-blue);
+  color: #ffffff;
+}
+
+input[type="submit"]:active,
+button[type="submit"]:active,
+.pf-v5-c-button.pf-m-primary:active {
+  transform: translateY(1px);
+}
+
+/* Keep the reveal toggle out of the submit-button rules above. */
+.bc-reveal,
+.pf-v5-c-button.pf-m-secondary,
+.pf-v5-c-button.pf-m-link {
+  width: auto;
+  background: transparent;
+  color: var(--helpdesk-primary-blue);
+}
+
+.pf-v5-c-button.pf-m-secondary {
+  min-height: 2.875rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border: 1px solid var(--helpdesk-primary-blue);
+  border-radius: var(--helpdesk-radius-sm);
+}
+
+.pf-v5-c-button.pf-m-secondary:hover {
+  background: var(--helpdesk-soft-background);
+  color: var(--helpdesk-dark-blue);
+}
+
+#kc-form-buttons {
+  margin-top: 1.5rem;
+}
+
+/* Social / identity-provider buttons. */
+#kc-social-providers ul {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+#kc-social-providers a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--helpdesk-dark-blue);
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid var(--helpdesk-border);
+  border-radius: var(--helpdesk-radius-sm);
+}
+
+#kc-social-providers a:hover {
+  border-color: var(--helpdesk-sky-blue);
+  background: var(--helpdesk-soft-background);
+}
+
+/* -------------------------------------------------------------- links ---- */
+
+a {
+  color: var(--helpdesk-primary-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--helpdesk-dark-blue);
+  text-decoration: underline;
+}
+
+#kc-form-options,
+#kc-registration,
+#kc-registration-container {
+  font-size: 0.875rem;
+}
+
+#kc-registration,
+#kc-registration-container {
+  padding: 1.25rem clamp(1.25rem, 5vw, 2.5rem);
+  margin-top: 0;
+  text-align: center;
+  background: var(--helpdesk-soft-background);
+  border-top: 1px solid var(--helpdesk-border);
+}
+
+/* ------------------------------------------------------------- alerts ---- */
+
+.pf-v5-c-alert {
+  border-radius: var(--helpdesk-radius-sm);
+  font-family: var(--helpdesk-font);
+  font-size: 0.875rem;
+}
+
+.pf-v5-c-alert.pf-m-danger {
+  border-left: 4px solid #c9190b;
+}
+
+.pf-v5-c-alert.pf-m-success {
+  border-left: 4px solid #0876bf;
+}
+
+/* Field-level validation text. */
+.pf-v5-c-form__helper-text.pf-m-error,
+.input-error,
+#input-error,
+span.message-error {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #a30000;
+}
+
+/* --------------------------------------------------- locale + footer ---- */
+
+#kc-locale,
+.pf-v5-c-login__header .pf-v5-c-dropdown {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+#kc-info,
+.pf-v5-c-login__main-footer-band {
+  font-size: 0.8125rem;
+  color: #4c6b89;
+}
+
+/* ------------------------------------------------------------ responsive -- */
+
+@media (max-width: 480px) {
+  #kc-header-wrapper {
+    padding-top: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  #kc-header-wrapper::before {
+    width: 84px;
+    height: 90px;
+  }
+
+  #kc-page-title {
+    font-size: 1.5rem;
+  }
+
+  .pf-v5-c-login__main,
+  .login-pf-page .card-pf {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

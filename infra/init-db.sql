@@ -1,0 +1,3 @@
+CREATE DATABASE ticket_db;
+CREATE DATABASE document_db;
+CREATE DATABASE ai_db;

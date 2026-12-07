@@ -1,0 +1,75 @@
+server:
+  port: 8083
+
+spring:
+  http:
+    client:
+      factory: jdk
+      connect-timeout: 10s
+      read-timeout: 180s
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 15000
+            logger-level: basic
+          ticket-service:
+            read-timeout: 20000
+          document-service:
+            read-timeout: 20000
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_db
+    username: helpdesk
+    password: helpdesk_password
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  ai:
+    anthropic:
+      base-url: https://api.anthropic.com
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        options:
+          model: claude-sonnet-4-6
+          max-tokens: ${ANTHROPIC_MAX_TOKENS:16000}
+    model:
+      chat: anthropic
+      embedding: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      embedding:
+        model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    vectorstore:
+      qdrant:
+        host: ${QDRANT_HOST:localhost}
+        port: ${QDRANT_GRPC_PORT:6334}
+        collection-name: helpdesk_documents
+        dimensions: 768
+        initialize-schema: true
+logging:
+  level:
+    org.helpdesk.aiservice.client: DEBUG
+
+app:
+  ai:
+    anthropic:
+      connect-timeout: 10s
+      request-timeout: 10m
+  storage:
+    s3:
+      endpoint: ${RUSTFS_ENDPOINT:http://localhost:9010}
+      access-key: ${RUSTFS_ACCESS_KEY:966c53f02af7e587275b}
+      secret-key: ${RUSTFS_SECRET_KEY:a915c7594c735709f1cd7ef4f2f4da1ddca328a29a4126900804d0a41f71a147}
+      bucket: ${RUSTFS_BUCKET:helpdesk-documents}
+

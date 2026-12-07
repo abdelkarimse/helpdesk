@@ -1,0 +1,176 @@
+<mxfile host="next-ai-draw-io" agent="Zed" version="24.0.0">
+  <diagram id="helpdesk-architecture" name="Smart Helpdesk – Architecture">
+    <mxGraphModel dx="1400" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="890" background="#0B1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Header -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:26px&quot;&gt;Smart Helpdesk&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:13px&quot;&gt;AI-powered support platform · Spring Cloud microservices · event-driven with RabbitMQ&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="700" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Groups -->
+        <mxCell id="grp_services" value="BUSINESS MICROSERVICES · SPRING BOOT 4 · JAVA 21" style="rounded=1;arcSize=6;html=1;fillColor=none;dashed=1;strokeColor=#24304D;fontColor=#64748B;fontSize=11;fontStyle=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="355" width="1340" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_data" value="DATA &amp;amp; AI INFRASTRUCTURE · infra/docker-compose.yml" style="rounded=1;arcSize=6;html=1;fillColor=none;dashed=1;strokeColor=#24304D;fontColor=#64748B;fontSize=11;fontStyle=1;align=center;verticalAlign=bottom;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="670" width="1340" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Edge / platform nodes -->
+        <mxCell id="config" value="&lt;b&gt;Config Server&lt;/b&gt;  &lt;font color=&quot;#94a3b8&quot;&gt;:8888&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;Spring Cloud Config · native&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="260" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="eureka" value="&lt;b&gt;Service Discovery&lt;/b&gt;  &lt;font color=&quot;#94a3b8&quot;&gt;:8761&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;Netflix Eureka registry&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="260" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="webui" value="&lt;b&gt;Web UI&lt;/b&gt;  &lt;font color=&quot;#60a5fa&quot;&gt;:3000&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;Next.js 14 · React · Tailwind&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#60A5FA;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="560" y="110" width="280" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b&gt;API Gateway&lt;/b&gt;  &lt;font color=&quot;#60a5fa&quot;&gt;:8080&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;Spring Cloud Gateway · OAuth2 RS&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#60A5FA;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="560" y="240" width="280" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="keycloak" value="&lt;b&gt;Keycloak 26&lt;/b&gt;  &lt;font color=&quot;#f472b6&quot;&gt;:8180&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;OIDC · PKCE · realm helpdesk&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#F472B6;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="110" width="280" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="claude" value="&lt;b&gt;Anthropic Claude&lt;/b&gt;  &lt;font color=&quot;#c084fc&quot;&gt;LLM&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;claude-sonnet-4-6 · tool calling&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#C084FC;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="240" width="280" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Microservices -->
+        <mxCell id="ticket" value="&lt;b&gt;Ticket Service&lt;/b&gt;  &lt;font color=&quot;#a5b4fc&quot;&gt;:8081&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;tickets · replies · assignment · KPIs&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#818CF8;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="80" y="395" width="280" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="document" value="&lt;b&gt;Document Service&lt;/b&gt;  &lt;font color=&quot;#a5b4fc&quot;&gt;:8082&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;SOP upload · indexing status&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#818CF8;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="560" y="395" width="280" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai" value="&lt;b&gt;AI Service&lt;/b&gt;  &lt;font color=&quot;#d8b4fe&quot;&gt;:8083&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:12px&quot;&gt;Spring AI · triage · RAG · briefings&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#C084FC;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=15;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="395" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Data & AI infrastructure -->
+        <mxCell id="ticket_db" value="&lt;b&gt;ticket_db&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:11px&quot;&gt;PostgreSQL 16 · :5432&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#0F1F1A;strokeColor=#34D399;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="145" y="705" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="document_db" value="&lt;b&gt;document_db&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:11px&quot;&gt;PostgreSQL 16 · :5432&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#0F1F1A;strokeColor=#34D399;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="545" y="705" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="rustfs" value="&lt;b&gt;RustFS&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:11px&quot;&gt;S3 object storage · :9010&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#0F1F1A;strokeColor=#34D399;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="725" y="705" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai_db" value="&lt;b&gt;ai_db&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:11px&quot;&gt;chat memory&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#0F1F1A;strokeColor=#34D399;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="705" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="qdrant" value="&lt;b&gt;Qdrant&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:11px&quot;&gt;768-d vectors · :6334&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#0F1F1A;strokeColor=#34D399;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="705" width="120" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ollama" value="&lt;b&gt;Ollama&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:11px&quot;&gt;nomic-embed-text&lt;br&gt;:11434&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#C084FC;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="715" width="108" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Persistence edges (before the bus so they render behind it) -->
+        <mxCell id="e_ticket_db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#34D399;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ticket" target="ticket_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_document_db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#34D399;strokeWidth=2;endArrow=block;endFill=1;exitX=0.214;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="document" target="document_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_rustfs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#34D399;strokeWidth=2;endArrow=block;endFill=1;exitX=0.857;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="document" target="rustfs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ai_db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#34D399;strokeWidth=2;endArrow=block;endFill=1;exitX=0.071;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ai" target="ai_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_qdrant" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#34D399;strokeWidth=2;endArrow=block;endFill=1;exitX=0.518;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ai" target="qdrant">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ollama" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#C084FC;strokeWidth=2;endArrow=block;endFill=1;exitX=0.95;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ai" target="ollama">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Event bus -->
+        <mxCell id="bus" value="&lt;b&gt;RABBITMQ 3.13 · helpdesk.exchange (topic)&lt;/b&gt;          &lt;font face=&quot;monospace&quot; color=&quot;#fcd34d&quot; style=&quot;font-size:11px&quot;&gt;ticket.created → ai-service     ticket.triaged → ticket-service     document.uploaded → ai-service&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#16120A;strokeColor=#F59E0B;strokeWidth=1.5;fontColor=#F59E0B;fontSize=12;align=left;spacingLeft=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="550" width="1340" height="86" as="geometry"/>
+        </mxCell>
+
+        <!-- HTTP / identity / platform edges -->
+        <mxCell id="e_ui_gw" value="REST · Bearer JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="webui" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ui_kc" value="OIDC login · PKCE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F472B6;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=1;exitY=0.357;entryX=0;entryY=0.357;" edge="1" parent="1" source="webui" target="keycloak">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gw_kc" value="verify JWT (JWKS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F472B6;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=1;exitY=0.643;entryX=0;entryY=0.786;" edge="1" parent="1" source="gateway" target="keycloak">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="285"/>
+              <mxPoint x="1000" y="165"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_eureka" value="lb:// discovery" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#94A3B8;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="gateway" target="eureka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_config_eureka" value="pull config" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#94A3B8;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="config" target="eureka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_eureka_services" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#94A3B8;strokeWidth=2;endArrow=oval;endFill=1;exitX=0.5;exitY=1;entryX=0.104;entryY=0;" edge="1" parent="1" source="eureka" target="grp_services">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_gw_ticket" value="/api/ticket-service/**" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.214;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gateway" target="ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="335"/>
+              <mxPoint x="220" y="335"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_document" value="/api/document-service/**" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gateway" target="document">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gw_ai" value="/api/ai-service/**" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.786;exitY=1;entryX=0.286;entryY=0;" edge="1" parent="1" source="gateway" target="ai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="335"/>
+              <mxPoint x="1120" y="335"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_ai_claude" value="chat · tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#C084FC;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.571;exitY=0;entryX=0.429;entryY=1;" edge="1" parent="1" source="ai" target="claude">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ai_document" value="OpenFeign · indexing status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0;exitY=0.375;entryX=1;entryY=0.375;" edge="1" parent="1" source="ai" target="document">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ai_ticket" value="OpenFeign · ticket tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.071;exitY=1;entryX=0.786;entryY=1;" edge="1" parent="1" source="ai" target="ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="500"/>
+              <mxPoint x="300" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Async event edges -->
+        <mxCell id="e_ticket_pub" value="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.357;exitY=1;entryX=0.112;entryY=0;" edge="1" parent="1" source="ticket" target="bus">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ticket_sub" value="sub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.172;exitY=0;entryX=0.643;entryY=1;" edge="1" parent="1" source="bus" target="ticket">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_document_pub" value="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="document" target="bus">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ai_sub" value="sub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.813;exitY=0;entryX=0.286;entryY=1;" edge="1" parent="1" source="bus" target="ai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ai_pub" value="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;flowAnimation=1;dashed=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;fontColor=#CBD5E1;fontSize=11;labelBackgroundColor=#0B1020;exitX=0.786;exitY=1;entryX=0.918;entryY=0;" edge="1" parent="1" source="ai" target="bus">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

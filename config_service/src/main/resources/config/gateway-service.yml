@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  codec:
+    max-in-memory-size: 50MB
+  cloud:
+    discovery:
+      enabled: true
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: ai-service
+              uri: lb://ai-service
+              predicates:
+                - Path=/api/ai-service/**
+              filters:
+                - StripPrefix=2
+            - id: ticket-service
+              uri: lb://ticket-service
+              predicates:
+                - Path=/api/ticket-service/**
+              filters:
+                - StripPrefix=2
+            - id: document-service
+              uri: lb://document-service
+              predicates:
+                - Path=/api/document-service/**
+              filters:
+                - StripPrefix=2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/helpdesk}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/helpdesk/protocol/openid-connect/certs}
+
+keycloak:
+  resource-client-id: helpdesk-gateway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: unrestricted

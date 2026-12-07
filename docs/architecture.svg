@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 890" width="1400" height="890" role="img" aria-labelledby="title desc">
+  <title id="title">Smart Helpdesk – System Architecture</title>
+  <desc id="desc">Next.js web UI calls a Spring Cloud Gateway secured by Keycloak. The gateway routes to ticket, document and AI microservices, which exchange events through RabbitMQ and persist to PostgreSQL, RustFS, Qdrant, Ollama and Anthropic Claude.</desc>
+
+  <defs>
+    <style>
+      .t{font:600 15px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0}
+      .s{font:400 12px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .ct{font:600 14px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0}
+      .cs{font:400 11px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .p{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .m{font:500 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#fcd34d}
+      .g{font:700 11px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.6px}
+      .l{font:500 11px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#cbd5e1}
+      .h1{font:800 26px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc}
+      .h2{font:400 13px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .bt{font:700 12px 'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#f59e0b;letter-spacing:1.2px}
+      .flow{fill:none;stroke-width:2;stroke-dasharray:7 6;animation:flow 1.2s linear infinite}
+      .slow{animation-duration:2.6s}
+      .http{stroke:#60a5fa}.evt{stroke:#f59e0b}.data{stroke:#34d399}.ai{stroke:#c084fc}.plat{stroke:#94a3b8}.idt{stroke:#f472b6}
+      .pill{fill:#0b1020;stroke:#334155;stroke-width:1}
+      .pulse{animation:pulse 2.4s ease-in-out infinite}
+      .glowbus{animation:glowbus 3s ease-in-out infinite}
+      @keyframes flow{to{stroke-dashoffset:-26}}
+      @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+      @keyframes glowbus{0%,100%{stroke-opacity:.45}50%{stroke-opacity:1}}
+    </style>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <marker id="a-http" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+    <marker id="a-evt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+    <marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+    <marker id="a-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c084fc"/></marker>
+    <marker id="a-plat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="a-idt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#94a3b8"/></marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="890" rx="18" fill="url(#bg)"/>
+  <rect width="1400" height="890" rx="18" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text class="h1" x="40" y="54">Smart Helpdesk</text>
+  <text class="h2" x="40" y="78">AI-powered support platform · Spring Cloud microservices · event-driven with RabbitMQ</text>
+
+  <!-- Groups -->
+  <rect x="30" y="355" width="1340" height="160" rx="16" fill="#ffffff" fill-opacity="0.015" stroke="#24304d" stroke-dasharray="6 6"/>
+  <text class="g" x="50" y="377">BUSINESS MICROSERVICES · SPRING BOOT 4 · JAVA 21</text>
+  <rect x="30" y="670" width="1340" height="160" rx="16" fill="#ffffff" fill-opacity="0.015" stroke="#24304d" stroke-dasharray="6 6"/>
+  <text class="g" x="320" y="822">DATA &amp; AI INFRASTRUCTURE · infra/docker-compose.yml</text>
+
+  <!-- ============ Edges: persistence (drawn first so they pass behind the event bus) ============ -->
+  <path class="flow data slow" d="M220,475 V705" marker-end="url(#a-data)"/>
+  <path class="flow data slow" d="M620,475 V705" marker-end="url(#a-data)"/>
+  <path class="flow data slow" d="M800,475 V705" marker-end="url(#a-data)"/>
+  <path class="flow data slow" d="M1060,475 V705" marker-end="url(#a-data)"/>
+  <path class="flow data slow" d="M1185,475 V705" marker-end="url(#a-data)"/>
+  <path class="flow ai slow" d="M1306,475 V715" marker-end="url(#a-ai)"/>
+
+  <!-- ============ Edges: HTTP / identity / platform ============ -->
+  <path class="flow http" d="M700,180 V240" marker-end="url(#a-http)"/>
+  <path class="flow idt" d="M840,135 H1080" marker-end="url(#a-idt)"/>
+  <path class="flow idt slow" d="M840,285 H1000 V165 H1080" marker-end="url(#a-idt)"/>
+  <path class="flow plat slow" d="M560,275 H300" marker-end="url(#a-plat)"/>
+  <path class="flow plat slow" d="M170,180 V240" marker-end="url(#a-plat)"/>
+  <path class="flow plat slow" d="M170,310 V355" marker-end="url(#dot)"/>
+
+  <path class="flow http" d="M620,310 V335 H220 V395" marker-end="url(#a-http)"/>
+  <path class="flow http" d="M700,310 V395" marker-end="url(#a-http)"/>
+  <path class="flow http" d="M780,310 V335 H1120 V395" marker-end="url(#a-http)"/>
+
+  <path class="flow ai" d="M1200,395 V310" marker-end="url(#a-ai)"/>
+  <path class="flow http slow" d="M1040,425 H840" marker-end="url(#a-http)"/>
+  <path class="flow http slow" d="M1060,475 V500 H300 V475" marker-end="url(#a-http)"/>
+
+  <!-- ============ Edges: async events ============ -->
+  <path class="flow evt" d="M180,475 V550" marker-end="url(#a-evt)"/>
+  <path class="flow evt" d="M260,550 V475" marker-end="url(#a-evt)"/>
+  <path class="flow evt" d="M700,475 V550" marker-end="url(#a-evt)"/>
+  <path class="flow evt" d="M1120,550 V475" marker-end="url(#a-evt)"/>
+  <path class="flow evt" d="M1260,475 V550" marker-end="url(#a-evt)"/>
+
+  <!-- ============ Event bus ============ -->
+  <rect x="30" y="550" width="1340" height="86" rx="14" fill="#16120a"/>
+  <rect class="glowbus" x="30" y="550" width="1340" height="86" rx="14" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="60" y1="568" x2="1340" y2="568" stroke="#f59e0b" stroke-opacity="0.3" stroke-dasharray="2 6"/>
+  <text class="bt" x="50" y="609">RABBITMQ 3.13 · helpdesk.exchange (topic)</text>
+  <g>
+    <rect x="370" y="592" width="218" height="24" rx="12" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text class="m" x="479" y="608" text-anchor="middle">ticket.created → ai-service</text>
+    <rect x="606" y="592" width="238" height="24" rx="12" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text class="m" x="725" y="608" text-anchor="middle">ticket.triaged → ticket-service</text>
+    <rect x="862" y="592" width="238" height="24" rx="12" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text class="m" x="981" y="608" text-anchor="middle">document.uploaded → ai-service</text>
+  </g>
+
+  <!-- Moving event packets -->
+  <circle r="5" fill="#fbbf24" filter="url(#glow)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M180,475 V568 H1120 V475"/>
+  </circle>
+  <circle r="5" fill="#fb923c" filter="url(#glow)">
+    <animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M1260,475 V568 H260 V475"/>
+  </circle>
+  <circle r="5" fill="#fde047" filter="url(#glow)">
+    <animateMotion dur="4s" begin="-1s" repeatCount="indefinite" path="M700,475 V568 H1120 V475"/>
+  </circle>
+  <!-- Request packet: browser → gateway → services -->
+  <circle r="4" fill="#93c5fd" filter="url(#glow)">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M700,180 V240"/>
+  </circle>
+
+  <!-- ============ Nodes: edge & platform ============ -->
+  <!-- Config Server -->
+  <g>
+    <rect x="40" y="110" width="260" height="70" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="40" y="124" width="4" height="42" rx="2" fill="#94a3b8"/>
+    <text class="t" x="60" y="140">Config Server</text>
+    <text class="s" x="60" y="161">Spring Cloud Config · native</text>
+    <rect x="236" y="122" width="52" height="20" rx="10" fill="#94a3b8" fill-opacity="0.15"/>
+    <text class="p" x="262" y="136" text-anchor="middle" fill="#94a3b8">:8888</text>
+  </g>
+  <!-- Eureka -->
+  <g>
+    <rect x="40" y="240" width="260" height="70" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="40" y="254" width="4" height="42" rx="2" fill="#94a3b8"/>
+    <text class="t" x="60" y="270">Service Discovery</text>
+    <text class="s" x="60" y="291">Netflix Eureka registry</text>
+    <rect x="236" y="252" width="52" height="20" rx="10" fill="#94a3b8" fill-opacity="0.15"/>
+    <text class="p" x="262" y="266" text-anchor="middle" fill="#94a3b8">:8761</text>
+  </g>
+  <!-- Web UI -->
+  <g>
+    <rect x="560" y="110" width="280" height="70" rx="12" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="560" y="124" width="4" height="42" rx="2" fill="#60a5fa"/>
+    <text class="t" x="580" y="140">Web UI</text>
+    <text class="s" x="580" y="161">Next.js 14 · React · Tailwind</text>
+    <rect x="776" y="122" width="52" height="20" rx="10" fill="#60a5fa" fill-opacity="0.15"/>
+    <text class="p" x="802" y="136" text-anchor="middle" fill="#60a5fa">:3000</text>
+  </g>
+  <!-- Gateway -->
+  <g>
+    <rect x="560" y="240" width="280" height="70" rx="12" fill="#0f172a" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="560" y="254" width="4" height="42" rx="2" fill="#60a5fa"/>
+    <text class="t" x="580" y="270">API Gateway</text>
+    <text class="s" x="580" y="291">Spring Cloud Gateway · OAuth2 RS</text>
+    <rect x="776" y="252" width="52" height="20" rx="10" fill="#60a5fa" fill-opacity="0.15"/>
+    <text class="p" x="802" y="266" text-anchor="middle" fill="#60a5fa">:8080</text>
+  </g>
+  <!-- Keycloak -->
+  <g>
+    <rect x="1080" y="110" width="280" height="70" rx="12" fill="#0f172a" stroke="#f472b6" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="1080" y="124" width="4" height="42" rx="2" fill="#f472b6"/>
+    <text class="t" x="1100" y="140">Keycloak 26</text>
+    <text class="s" x="1100" y="161">OIDC · PKCE · realm helpdesk</text>
+    <rect x="1296" y="122" width="52" height="20" rx="10" fill="#f472b6" fill-opacity="0.15"/>
+    <text class="p" x="1322" y="136" text-anchor="middle" fill="#f472b6">:8180</text>
+  </g>
+  <!-- Anthropic Claude -->
+  <g>
+    <rect x="1080" y="240" width="280" height="70" rx="12" fill="#0f172a" stroke="#c084fc" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="1080" y="254" width="4" height="42" rx="2" fill="#c084fc"/>
+    <text class="t" x="1100" y="270">Anthropic Claude</text>
+    <text class="s" x="1100" y="291">claude-sonnet-4-6 · tool calling</text>
+    <rect x="1304" y="252" width="44" height="20" rx="10" fill="#c084fc" fill-opacity="0.15"/>
+    <text class="p" x="1326" y="266" text-anchor="middle" fill="#c084fc">LLM</text>
+  </g>
+
+  <!-- ============ Nodes: microservices ============ -->
+  <g>
+    <rect x="80" y="395" width="280" height="80" rx="12" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="80" y="411" width="4" height="48" rx="2" fill="#818cf8"/>
+    <text class="t" x="100" y="428">Ticket Service</text>
+    <text class="s" x="100" y="450">tickets · replies · assignment · KPIs</text>
+    <circle class="pulse" cx="286" cy="417" r="4" fill="#34d399"/>
+    <rect x="296" y="407" width="52" height="20" rx="10" fill="#818cf8" fill-opacity="0.15"/>
+    <text class="p" x="322" y="421" text-anchor="middle" fill="#a5b4fc">:8081</text>
+  </g>
+  <g>
+    <rect x="560" y="395" width="280" height="80" rx="12" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="560" y="411" width="4" height="48" rx="2" fill="#818cf8"/>
+    <text class="t" x="580" y="428">Document Service</text>
+    <text class="s" x="580" y="450">SOP upload · indexing status</text>
+    <circle class="pulse" cx="766" cy="417" r="4" fill="#34d399"/>
+    <rect x="776" y="407" width="52" height="20" rx="10" fill="#818cf8" fill-opacity="0.15"/>
+    <text class="p" x="802" y="421" text-anchor="middle" fill="#a5b4fc">:8082</text>
+  </g>
+  <g>
+    <rect x="1040" y="395" width="280" height="80" rx="12" fill="#0f172a" stroke="#c084fc" stroke-opacity="0.8" stroke-width="1.5"/>
+    <rect x="1040" y="411" width="4" height="48" rx="2" fill="#c084fc"/>
+    <text class="t" x="1060" y="428">AI Service</text>
+    <text class="s" x="1060" y="450">Spring AI · triage · RAG · briefings</text>
+    <circle class="pulse" cx="1246" cy="417" r="4" fill="#34d399"/>
+    <rect x="1256" y="407" width="52" height="20" rx="10" fill="#c084fc" fill-opacity="0.15"/>
+    <text class="p" x="1282" y="421" text-anchor="middle" fill="#d8b4fe">:8083</text>
+  </g>
+
+  <!-- ============ Nodes: data & AI infrastructure ============ -->
+  <!-- ticket_db -->
+  <g>
+    <path d="M145,717 V793 A75,12 0 0 0 295,793 V717" fill="#0f1f1a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <ellipse cx="220" cy="717" rx="75" ry="12" fill="#13302a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="ct" x="220" y="760" text-anchor="middle">ticket_db</text>
+    <text class="cs" x="220" y="778" text-anchor="middle">PostgreSQL 16 · :5432</text>
+  </g>
+  <!-- document_db -->
+  <g>
+    <path d="M545,717 V793 A75,12 0 0 0 695,793 V717" fill="#0f1f1a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <ellipse cx="620" cy="717" rx="75" ry="12" fill="#13302a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="ct" x="620" y="760" text-anchor="middle">document_db</text>
+    <text class="cs" x="620" y="778" text-anchor="middle">PostgreSQL 16 · :5432</text>
+  </g>
+  <!-- RustFS -->
+  <g>
+    <path d="M725,717 V793 A75,12 0 0 0 875,793 V717" fill="#0f1f1a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <ellipse cx="800" cy="717" rx="75" ry="12" fill="#13302a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="ct" x="800" y="760" text-anchor="middle">RustFS</text>
+    <text class="cs" x="800" y="778" text-anchor="middle">S3 object storage · :9010</text>
+  </g>
+  <!-- ai_db -->
+  <g>
+    <path d="M1000,717 V793 A60,12 0 0 0 1120,793 V717" fill="#0f1f1a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <ellipse cx="1060" cy="717" rx="60" ry="12" fill="#13302a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="ct" x="1060" y="760" text-anchor="middle">ai_db</text>
+    <text class="cs" x="1060" y="778" text-anchor="middle">chat memory</text>
+  </g>
+  <!-- Qdrant -->
+  <g>
+    <path d="M1125,717 V793 A60,12 0 0 0 1245,793 V717" fill="#0f1f1a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <ellipse cx="1185" cy="717" rx="60" ry="12" fill="#13302a" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="ct" x="1185" y="760" text-anchor="middle">Qdrant</text>
+    <text class="cs" x="1185" y="778" text-anchor="middle">768-d vectors · :6334</text>
+  </g>
+  <!-- Ollama -->
+  <g>
+    <rect x="1252" y="715" width="108" height="80" rx="12" fill="#0f172a" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="ct" x="1306" y="750" text-anchor="middle">Ollama</text>
+    <text class="cs" x="1306" y="768" text-anchor="middle">nomic-embed-text</text>
+    <text class="cs" x="1306" y="783" text-anchor="middle">:11434</text>
+  </g>
+
+  <!-- ============ Edge labels ============ -->
+  <g>
+    <rect class="pill" x="642" y="201" width="116" height="18" rx="9"/><text class="l" x="700" y="214" text-anchor="middle">REST · Bearer JWT</text>
+    <rect class="pill" x="902" y="126" width="116" height="18" rx="9"/><text class="l" x="960" y="139" text-anchor="middle">OIDC login · PKCE</text>
+    <rect class="pill" x="942" y="216" width="116" height="18" rx="9"/><text class="l" x="1000" y="229" text-anchor="middle">verify JWT (JWKS)</text>
+    <rect class="pill" x="372" y="266" width="116" height="18" rx="9"/><text class="l" x="430" y="279" text-anchor="middle">lb:// discovery</text>
+    <rect class="pill" x="130" y="201" width="80" height="18" rx="9"/><text class="l" x="170" y="214" text-anchor="middle">pull config</text>
+    <rect class="pill" x="347" y="326" width="146" height="18" rx="9"/><text class="l" x="420" y="339" text-anchor="middle">/api/ticket-service/**</text>
+    <rect class="pill" x="621" y="326" width="158" height="18" rx="9"/><text class="l" x="700" y="339" text-anchor="middle">/api/document-service/**</text>
+    <rect class="pill" x="899" y="326" width="122" height="18" rx="9"/><text class="l" x="960" y="339" text-anchor="middle">/api/ai-service/**</text>
+    <rect class="pill" x="1157" y="343" width="86" height="18" rx="9"/><text class="l" x="1200" y="356" text-anchor="middle">chat · tools</text>
+    <rect class="pill" x="852" y="416" width="176" height="18" rx="9"/><text class="l" x="940" y="429" text-anchor="middle">OpenFeign · indexing status</text>
+    <rect class="pill" x="371" y="491" width="158" height="18" rx="9"/><text class="l" x="450" y="504" text-anchor="middle">OpenFeign · ticket tools</text>
+    <rect class="pill" x="163" y="524" width="34" height="16" rx="8"/><text class="l" x="180" y="536" text-anchor="middle">pub</text>
+    <rect class="pill" x="243" y="524" width="34" height="16" rx="8"/><text class="l" x="260" y="536" text-anchor="middle">sub</text>
+    <rect class="pill" x="683" y="524" width="34" height="16" rx="8"/><text class="l" x="700" y="536" text-anchor="middle">pub</text>
+    <rect class="pill" x="1103" y="524" width="34" height="16" rx="8"/><text class="l" x="1120" y="536" text-anchor="middle">sub</text>
+    <rect class="pill" x="1243" y="524" width="34" height="16" rx="8"/><text class="l" x="1260" y="536" text-anchor="middle">pub</text>
+  </g>
+
+  <!-- ============ Legend ============ -->
+  <g>
+    <path class="flow http" d="M40,858 H76"/><text class="l" x="84" y="862">HTTP / REST</text>
+    <path class="flow evt" d="M190,858 H226"/><text class="l" x="234" y="862">Async events (RabbitMQ)</text>
+    <path class="flow data" d="M410,858 H446"/><text class="l" x="454" y="862">Persistence</text>
+    <path class="flow ai" d="M550,858 H586"/><text class="l" x="594" y="862">LLM &amp; embeddings</text>
+    <path class="flow plat" d="M730,858 H766"/><text class="l" x="774" y="862">Config &amp; discovery</text>
+    <path class="flow idt" d="M910,858 H946"/><text class="l" x="954" y="862">Identity (OIDC / JWT)</text>
+    <text class="cs" x="1360" y="862" text-anchor="end" fill="#475569">source: docs/architecture.drawio</text>
+  </g>
+</svg>

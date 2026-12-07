@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: document-service
+  config:
+    import: configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+app:
+  storage:
+    s3:
+      endpoint: ${RUSTFS_ENDPOINT:http://localhost:9010}
+      access-key: ${RUSTFS_ACCESS_KEY:}
+      secret-key: ${RUSTFS_SECRET_KEY:}
+      bucket: ${RUSTFS_BUCKET:helpdesk-documents}
